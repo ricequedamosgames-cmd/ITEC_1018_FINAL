@@ -21,4 +21,4 @@ Set average = total /numberOfStudents
 
 Display "Average score: ", average
 
-Display "There were ", hiScoreCount, "high scores (90 or above)."
+Display "There were ", hiScoreCount, " high scores (90 or above)."

@@ -24,10 +24,22 @@ Class InventoryItem
         Return price
     End Function
 
-        // Mutator
+    // Mutator
     Public Module setQuantity(Integer qty)
         Set quantity = qty
     End Module
+
+        Public Function Real calculateValue()
+        Return quantity * price
+    End Function
+
+    Public Module displayItem()
+        Display "Item: ", itemName
+        Display "Quantity: ", quantity
+        Display "Price: ", currencyFormat(price)
+        Display "Total value: ", currencyFormat(calculateValue())
+    End Module
+
 End Class
 
 Module main()
@@ -37,9 +49,9 @@ Module main()
     Set item2 = New InventoryItem("Screwdriver", 25, 4.50)
 
 
-    
-    Call item.displayItem()
-    Call item.2.displayItem()
+
+    Call item1.displayItem()
+    Call item2.displayItem()
 
     //Change the quantity of item 1 and show it again
     Call item1.setQuantity(15)

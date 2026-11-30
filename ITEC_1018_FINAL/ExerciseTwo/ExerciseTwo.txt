@@ -15,7 +15,7 @@ Display "Enter ACT score(enter 0 if you did not take the ACT): "
 Input actScore
 Display "ACT score: ", actScore
 
-If gpa > MIN_GPA AND (satScore >= MIN_SAT OR actScore >= MIN_ACT) Then
+If gpa >= MIN_GPA AND (satScore >= MIN_SAT OR actScore >= MIN_ACT) Then
     Display "The student qualifies for the scholarship."
 Else
     Display "The student does not qualify for the scholarship."

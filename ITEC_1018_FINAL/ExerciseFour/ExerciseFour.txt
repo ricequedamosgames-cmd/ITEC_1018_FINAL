@@ -31,6 +31,6 @@ End Function
 
 Module displayPayment(Real payment)
 
-    Display "Your monthly payment is: " currencyFormat(payment)
+    Display "Your monthly payment is: ", currencyFormat(payment)
     
 End Module
