@@ -1,0 +1,23 @@
+Constant Real TAX_RATE = 0.08
+Declare Integer numberOfItems
+Declare Real pricePerItem, subTotal, salesTax, total
+
+
+Display "Enter number of items."
+Input numberOfItems
+Display "Enter price per item."
+Input pricePerItem
+
+Set subTotal = numberOfItems * pricePerItem
+Set salesTax = subTotal * TAX_RATE
+
+Set total = subTotal + salesTax
+
+Display "The sub-total is", currencyFormat(subTotal)
+Display "The sales tax is", currencyFormat(salesTax)
+Display "The total is", currencyFormat(total)
+
+
+
+
+

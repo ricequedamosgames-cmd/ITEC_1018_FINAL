@@ -1,0 +1,44 @@
+Declare String phrase
+Declare String cleaned = ""
+Declare Integer index
+Declare Integer charCount = 0
+Declare Integer wordCount = 0
+Declare Integer left, right
+Declare Boolean isPalindrome = True
+
+Display "Enter a sentence or phrase: "
+Input phrase
+
+// Count non-space characters, count words, and build a lowercase copy with no spaces
+For index = 0 To length(phrase) - 1
+    If NOT isWhitespace(phrase[index]) Then
+        Set charCount = charCount + 1
+        Set cleaned = append(cleaned, toLower(phrase[index]))
+
+        // A word starts at a non-space that is first, or follows a space
+        If index == 0 OR isWhitespace(phrase[index - 1]) Then
+            Set wordCount = wordCount + 1
+        End If
+    End If
+End For
+
+// Compare characters from both ends, moving toward the middle
+Set left = 0
+Set right = length(cleaned) - 1
+
+While left < right AND isPalindrome
+    If cleaned[left] != cleaned[right] Then
+        Set isPalindrome = False
+    End If
+    Set left = left + 1
+    Set right = right - 1
+End While
+
+Display "Characters (excluding spaces): ", charCount
+Display "Words: ", wordCount
+
+If isPalindrome Then
+    Display "Yes, the phrase is a palindrome."
+Else
+    Display "No, the phrase is not a palindrome."
+End If

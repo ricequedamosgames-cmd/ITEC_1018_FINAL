@@ -1,0 +1,26 @@
+Constant Real MIN_GPA = 3.5
+Constant Integer MIN_SAT = 1200 
+Constant Integer MIN_ACT = 25
+
+Declare Real gpa
+Declare Integer satScore, actScore
+
+Display "Enter GPA score: "
+Input gpa
+Display "GPA: ", gpa
+Display "Enter SAT score(enter 0 if you did not take the SAT): "
+Input satScore
+Display "SAT score: ", satScore
+Display "Enter ACT score(enter 0 if you did not take the ACT): "
+Input actScore
+Display "ACT score: ", actScore
+
+If gpa > MIN_GPA AND (satScore >= MIN_SAT OR actScore >= MIN_ACT) Then
+    Display "The student qualifies for the scholarship."
+Else
+    Display "The student does not qualify for the scholarship."
+End If
+
+
+
+

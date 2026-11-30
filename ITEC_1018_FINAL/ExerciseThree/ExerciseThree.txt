@@ -1,0 +1,24 @@
+
+Declare Integer numberOfStudents, hiScoreCount, index
+Declare Real score, total, average 
+
+Set total = 0
+Set highScoreCount = 0
+
+Display "Enter the number of students: "
+Input numberOfStudents
+
+For index = 1 To numberOfStudents
+    Display "Enter score: "
+    Input score
+    Set total = total + score
+    If score >= 90 Then
+        Set hiScoreCount = hiScoreCount + 1
+    End If
+End For
+
+Set average = total /numberOfStudents
+
+Display "Average score: ", average
+
+Display "There were ", hiScoreCount, "high scores (90 or above)."

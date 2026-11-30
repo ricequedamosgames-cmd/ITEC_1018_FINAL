@@ -1,0 +1,70 @@
+Constant Real PI = 3.14159
+Constant Integer EXIT_CHOICE = 4
+
+Module main()
+    Declare Integer choice
+
+    // Show the menu until the user chooses to exit
+    Do
+        Call displayMenu()
+        Set choice = getValidChoice()
+
+        Select choice
+            Case 1:
+                Call circleArea()
+            Case 2:
+                Call rectangleArea()
+            Case 3:
+                Call triangleArea()
+            Case 4:
+                Display "Goodbye!"
+        End Select
+    While choice != EXIT_CHOICE
+End Module
+
+Module displayMenu()
+    Display "1. Calculate the area of a circle"
+    Display "2. Calculate the area of a rectangle"
+    Display "3. Calculate the area of a triangle"
+    Display "4. Exit"
+End Module
+
+Function Integer getValidChoice()
+    Declare Integer choice
+
+    Display "Enter your choice (1-4): "
+    Input choice
+
+    // Validate the menu choice
+    While choice < 1 OR choice > 4
+        Display "Invalid choice. Enter 1, 2, 3, or 4: "
+        Input choice
+    End While
+
+    Return choice
+End Function
+
+Module circleArea()
+    Declare Real radius
+    Display "Enter the radius: "
+    Input radius
+    Display "Area of the circle: ", PI * radius ^ 2
+End Module
+
+Module rectangleArea()
+    Declare Real length, width
+    Display "Enter the length: "
+    Input length
+    Display "Enter the width: "
+    Input width
+    Display "Area of the rectangle: ", length * width
+End Module
+
+Module triangleArea()
+    Declare Real base, height
+    Display "Enter the base: "
+    Input base
+    Display "Enter the height: "
+    Input height
+    Display "Area of the triangle: ", 0.5 * base * height
+End Module

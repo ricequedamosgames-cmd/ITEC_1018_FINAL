@@ -1,0 +1,20 @@
+Declare InputFile classFile
+Declare OutputFile rosterFile
+Declare String name
+Declare Integer count = 0
+
+Open classFile "classlist.txt"
+Open rosterFile "roster.txt"
+Write rosterFile "Class Roster"
+
+// Read each name, count it, and write it in uppercase
+While NOT eof(classFile)
+    Read classFile name
+    Set count = count + 1
+    Write rosterFile toUpper(name)
+End While
+
+Close classFile
+Close rosterFile
+
+Display "Total number of students: ", count

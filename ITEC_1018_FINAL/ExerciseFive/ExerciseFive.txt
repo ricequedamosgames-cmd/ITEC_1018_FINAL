@@ -1,0 +1,11 @@
+Declare Integer courseNumber
+
+Display "Enter a course number (1000-9999, even): "
+Input  courseNumber
+
+While courseNumber < 1000 OR courseNumber > 9999 OR courseNumber MOD 2 != 0
+    Display "Invalid entry. Enter an even number between 1000 and 9999."
+    Input courseNumber
+End While
+
+Display "Course number ", courseNumber, " accepted."

@@ -1,0 +1,45 @@
+Constant Integer SIZE = 10
+Declare Real prices[SIZE]
+Declare Real highest, lowest, total, average
+Declare Integer index
+
+
+
+//prompt the user for input until array is full
+For index = 0 To SIZE - 1
+    Display "Enter price ", index + 1, ": "
+    Input prices[index]
+End For
+
+
+
+//use loop to find highest lowest and sum of all prices
+Set highest = prices[0]
+Set lowest = prices[0]
+Set total = 0
+
+For index = 0 To SIZE - 1
+    Set total = total + prices[index]
+    If prices[index] > highest Then
+        //new highest price
+        Set highest = prices[index]
+    End If
+    If prices[index] < lowest Then
+        //new lowest price
+        Set lowest = prices[index]
+    End If
+End For
+
+Set average = total / SIZE
+
+
+Display "Highest price: ", currencyFormat(highest)
+Display "Lowest price: ", currencyFormat(lowest)
+Display "Average price: ", currencyFormat(average)
+
+Display "Prices above the average:"
+For index = 0 To SIZE - 1
+    If prices[index] > average Then
+        Display currencyFormat(prices[index])
+    End If
+End For
